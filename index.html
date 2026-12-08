@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G² Digital Services – Daily Task Dashboard</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<section class="login" id="login"><form id="lf"><img class="logo" alt="G² Digital Services">
+<p>Daily Task Dashboard · Manager access</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" autofocus aria-label="PIN"><div class="err" id="err"></div>
+<button class="btn pri">Open dashboard</button></form></section>
+<div id="app" class="hidden"><header class="top"><img class="logo" alt="G² Digital Services"><div><h1>Daily Task Dashboard</h1><small>Manager view</small></div><div class="sp"></div>
+<div class="meta"><div>Today<b id="today"></b></div><div>Manager check-in<b id="mgr"></b></div></div><button class="btn" id="out">Log out</button></header>
+<main><div class="bar"><select id="who" aria-label="Employee"></select><button class="btn acc" id="addTask">+ Add task</button><button class="btn" id="addEmp">+ Add employee</button><button class="btn" id="editEmp">Edit employee</button>
+<div class="sp"></div><div class="dd"><button class="btn pri" data-dl="pdf">Download PDF ▾</button><div class="menu hidden" id="m-pdf"></div></div><div class="dd"><button class="btn pri" data-dl="jpg">Download JPEG ▾</button><div class="menu hidden" id="m-jpg"></div></div><button class="btn" id="newDay">Start new day</button></div>
+<div id="report"><div class="rhead card"><img class="logo" alt=""><div class="sp"></div><div style="text-align:right"><b id="rwho"></b><small id="rdate"></small></div></div>
+<div class="kpis" id="kpis"></div><h2>Reel pipeline and other work</h2><div class="stages" id="stages"></div><h2>Employees</h2><div id="emps"></div></div>
+<section class="card imp"><h3>Add employee reports</h3><p>Add the PDF reports your team sent from the G² Reporting app. The dashboard above updates by itself.</p>
+<label class="drop" id="drop"><input type="file" id="files" accept="application/pdf,.pdf" multiple hidden>Click to choose PDF reports, or drop them here</label><ul id="log"></ul></section></main></div>
+<dialog id="dTask"><form method="dialog" id="ft"><h3>Add task</h3><label>Employee<select id="tEmp"></select></label><label>Task<input id="tTitle" required></label>
+<label>Client<input id="tClient"></label><label>Stage<select id="tStage"></select></label><label>Status<select id="tStatus"></select></label><label>Problem or note<textarea id="tNote" rows="2"></textarea></label>
+<div class="row"><button class="btn" value="x" formnovalidate>Cancel</button><button class="btn acc" value="ok">Save task</button></div></form></dialog>
+<dialog id="dEmp"><form method="dialog" id="fe"><h3>Add employee</h3><label>Employee<select id="eSel"></select></label><div id="newFields"><label>Name<input id="eName"></label><label>Phone (optional)<input id="ePhone" type="tel"></label><label>Email (optional)<input id="eMail" type="email"></label></div>
+<div class="row"><button class="btn" value="x" formnovalidate>Cancel</button><button class="btn acc" value="ok">Save</button></div></form></dialog>
+<dialog id="dEdit"><form method="dialog" id="fx"><h3>Edit employee</h3><label>Employee<select id="xSel"></select></label><label>Name<input id="xName" required></label>
+<label>Phone (optional)<input id="xPhone" type="tel"></label><label>Email (optional)<input id="xMail" type="email"></label>
+<div class="row"><button class="btn" type="button" id="xRm" style="color:var(--prob)">Remove employee</button><span class="sp"></span><button class="btn" value="x" formnovalidate>Cancel</button><button class="btn acc" value="ok">Save changes</button></div></form></dialog>
+<script src="app.js"></script></body></html>
